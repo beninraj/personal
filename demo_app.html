@@ -1,0 +1,125 @@
+﻿<!DOCTYPE html>
+
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+</head>
+<body>
+    <style>
+        #top {
+            width: 100%;
+            padding: 3px 0;
+            background-color: beige;
+        }
+
+        #mid {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            background-color: burlywood;
+        }
+
+        /* Combined all items into one class selector for cleaner code */
+        .drop-down > li {
+            color: black;
+            padding: 8px 60px;
+            font-size: 22px;
+            cursor: pointer;
+            font-family: 'Times New Roman', Times, serif;
+            position: relative; /* Essential for absolute children */
+            list-style: none;
+        }
+
+        .drop-down {
+            display: flex;
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Fixed dropdown styling */
+        .profile, .id {
+            display: none;
+            position: absolute;
+            top: 100%; /* Positions it exactly below the parent */
+            left: 0;
+            background-color: white;
+            min-width: 150px;
+            padding: 0;
+            box-shadow: 0px 8px 16px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+
+            .profile li, .id li {
+                list-style: none;
+            }
+
+                .profile li a, .id li a {
+                    display: block;
+                    padding: 10px;
+                    text-decoration: none;
+                    color: black;
+                    background-color: white; /* Changed from green for better look */
+                    border-bottom: 1px solid #eee;
+                }
+
+                    .profile li a:hover, .id li a:hover {
+                        background-color:green;
+                    }
+
+        /* THE FIX: Added the dots (.) before the class names */
+        .mid-item1:hover, .mid-item2:hover, .mid-item3:hover,
+        .mid-item4:hover, .mid-item5:hover, .mid-item6:hover {
+            color: lawngreen;
+        }
+
+            /* Show dropdown on hover */
+            .mid-item2:hover .profile {
+                display: block;
+            }
+
+            .mid-item3:hover .id {
+                display: block;
+            }
+
+        #bottom {
+            width: 100%;
+            height: 80vh;
+            background-color: darkgray;
+        }
+    </style>
+    <div id="container">
+        <div id="top"><center><h1> Welcome to Ben's World !!</h1></center></div>
+        <div id="mid">
+            <ul class="drop-down">
+                <li class="mid-item1">Shopping</li>
+                <li class="mid-item2">
+                    Bank
+                    <ul class="profile">
+                        <li> <a href="sbi.php" type="button">SBI</a></li>
+                        <li> <a href="hdfc.php" type="button">HDFC</a></li>
+                        <li> <a href="iob.php" type="button">IOB</a></li>
+                    </ul>
+                </li>
+                <li class="mid-item3">
+                    Social Media
+                    <ul class="id">
+                        <li><a href="insta.php" type="button">Instagram</a></li>
+                        <li><a href="fb.php" type="button">Facebook</a></li>
+                    </ul>
+                </li>
+                <li class="mid-item4">Finance</li>
+                <li class="mid-item5">Email</li>
+                <li class="mid-item6">Phone</li>
+            </ul>
+
+
+        </div>
+
+        <div id="bottom">t3</div>
+    </div>
+
+
+</body>
+</html>
